@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - Portail Plaignant</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="barre-navigation">
+        <button class="bouton-burger" id="declencheur-menu" type="button" aria-label="Ouvrir le menu" aria-controls="menu-principal" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo-application"><span class="texte-logo">Portail<strong>Plaignant</strong></span></div>
+        <nav class="liens-navigation" id="menu-principal" aria-label="Navigation principale">
+            <a href="dashboard.html" class="lien-element actif" aria-current="page">Tableau de bord</a>
+            <a href="deposer_plainte.html" class="lien-element">Déposer plainte</a>
+            <a href="mes_plaintes.html" class="lien-element">Mes plaintes</a>
+            <a href="mon_profil.html" class="lien-element">Profil</a>
+            <a href="index.html" class="lien-element mobile-uniquement">Déconnexion</a>
+        </nav>
+        <div class="utilisateur-barre"><span class="nom-utilisateur">Jean Kabamba</span><a href="index.html" class="bouton-deconnexion">Déconnexion</a></div>
+    </header>
+
+    <main class="conteneur-principal">
+        <section class="section-banniere" aria-labelledby="titre-action">
+            <div class="carte-action-blanche">
+                <h1 class="titre-action" id="titre-action">Bonjour, Jean !</h1>
+                <a class="bouton-action-bleu" href="deposer_plainte.html"><span class="symbole-plus" aria-hidden="true">+</span> Déposer une plainte</a>
+            </div>
+        </section>
+        <section class="enveloppe-statistiques" aria-label="Résumé de vos plaintes">
+            <div class="grille-statistiques">
+                <article class="carte-stat"><span class="valeur-stat" id="statut-total">0</span><span class="libelle-stat">Total</span></article>
+                <article class="carte-stat"><span class="valeur-stat" id="statut-traitement">0</span><span class="libelle-stat">En traitement</span></article>
+                <article class="carte-stat"><span class="valeur-stat" id="statut-traitees">0</span><span class="libelle-stat">Traitées</span></article>
+                <article class="carte-stat"><span class="valeur-stat" id="statut-attente">0</span><span class="libelle-stat">En attente</span></article>
+            </div>
+        </section>
+        <section class="section-plaintes-recentes" aria-labelledby="titre-plaintes">
+            <div class="entete-section"><h2 id="titre-plaintes">Plaintes récentes</h2><a class="lien-voir-tout" href="mes_plaintes.html">Voir tout</a></div>
+            <div class="enveloppe-cartes-plaintes"><div class="grille-cartes-plaintes" id="conteneur-cartes-dynamiques" aria-live="polite"></div></div>
+        </section>
+    </main>
+    <script src="dashboard.js"></script>
+</body>
+</html>

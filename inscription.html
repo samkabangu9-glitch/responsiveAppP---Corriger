@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- Balise vitale pour le responsive mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Création de Compte Plaignant</title>
+    <link rel="stylesheet" href="inscription.css">
+</head>
+<body>
+    <main class="zone-inscription">
+        <div class="conteneur-formulaire-multi-etapes">
+            
+            <!-- ZONE DU COMPTEUR ET DE LA BARRE DE PROGRESSION -->
+            <aside class="barre-laterale-progression">
+                <div class="entete-progression">
+                    <span class="texte-etape-actuelle">Étape <span id="indicateur-chiffre">1</span> sur 4</span>
+                    <span class="nom-etape-actuelle" id="nom-etape-texte">Identité du plaignant</span>
+                </div>
+                
+                <!-- Conteneur de la barre -->
+                <div class="conteneur-barre-fond">
+                    <div class="jauge-progression-active" id="barre-active"></div>
+                </div>
+
+                <!-- Liste des étapes pour affichage sur PC uniquement (masqué sur mobile) -->
+                <ul class="liste-etapes-pc">
+                    <li class="element-etape-pc actif" data-etape-num="1">1. Identité</li>
+                    <li class="element-etape-pc" data-etape-num="2">2. Naissance</li>
+                    <li class="element-etape-pc" data-etape-num="3">3. Coordonnées</li>
+                    <li class="element-etape-pc" data-etape-num="4">4. Sécurité</li>
+                </ul>
+            </aside>
+
+            <!-- ZONE DES CHAMPS DU FORMULAIRE -->
+            <div class="zone-champs-formulaire">
+                <h1 class="titre-principal-page">Création de compte</h1>
+
+                <form id="formulaire-inscription" novalidate>
+                    
+                    <!-- ÉTAPE 1 : IDENTITÉ -->
+                    <section class="etape-formulaire active" data-etape="1" data-nom="Identité du plaignant">
+                        <h2>1. Identité du plaignant</h2>
+                        <p class="consigne-etape">Renseignez vos informations nominatives officielles.</p>
+                        
+                        <div class="grille-champs">
+                            <div class="groupe-champ">
+                                <label for="nom">Nom <span class="obligatoire">*</span></label>
+                                <input type="text" id="nom" name="nom" placeholder="Entrez votre nom" required>
+                                <span class="message-erreur">Le nom est obligatoire.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="postnom">Post-nom</label>
+                                <input type="text" id="postnom" name="postnom" placeholder="Entrez votre post-nom">
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="prenom">Prénom <span class="obligatoire">*</span></label>
+                                <input type="text" id="prenom" name="prenom" placeholder="Entrez votre prénom" required>
+                                <span class="message-erreur">Le prénom est obligatoire.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="sexe">Sexe <span class="obligatoire">*</span></label>
+                                <select id="sexe" name="sexe" required>
+                                    <option value="" disabled selected>Sélectionnez votre sexe</option>
+                                    <option value="M">Masculin</option>
+                                    <option value="F">Féminin</option>
+                                </select>
+                                <span class="message-erreur">Veuillez sélectionner votre sexe.</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ÉTAPE 2 : NAISSANCE (NETTOYÉE) -->
+                    <section class="etape-formulaire" data-etape="2" data-nom="Naissance">
+                        <h2>2. Informations de naissance</h2>
+                        <p class="consigne-etape">Renseignez votre date et lieu de naissance.</p>
+                        
+                        <div class="grille-champs">
+                            <div class="groupe-champ">
+                                <label for="date_naissance">Date de naissance <span class="obligatoire">*</span></label>
+                                <input type="date" id="date_naissance" name="date_naissance" required>
+                                <span class="message-erreur">La date de naissance est obligatoire.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="lieu_naissance">Lieu de naissance <span class="obligatoire">*</span></label>
+                                <input type="text" id="lieu_naissance" name="lieu_naissance" placeholder="Ville ou préfecture" required>
+                                <span class="message-erreur">Le lieu de naissance est obligatoire.</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ÉTAPE 3 : COORDONNÉES -->
+                    <section class="etape-formulaire" data-etape="3" data-nom="Coordonnées de contact">
+                        <h2>3. Coordonnées de contact</h2>
+                        <p class="consigne-etape">Indiquez comment vous joindre et votre adresse actuelle.</p>
+                        
+                        <div class="grille-champs">
+                            <div class="groupe-champ">
+                                <label for="telephone">Téléphone <span class="obligatoire">*</span></label>
+                                <input type="tel" id="telephone" name="telephone" placeholder="Ex: +243..." required>
+                                <span class="message-erreur">Un numéro de téléphone valide est requis.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="email">Adresse Email <span class="obligatoire">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="Ex: nom@domaine.com" required>
+                                <span class="message-erreur">Veuillez entrer une adresse email valide.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="commune">Commune <span class="obligatoire">*</span></label>
+                                <input type="text" id="commune" name="commune" placeholder="Entrez la commune" required>
+                                <span class="message-erreur">La commune est obligatoire.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="quartier">Quartier <span class="obligatoire">*</span></label>
+                                <input type="text" id="quartier" name="quartier" placeholder="Entrez le quartier" required>
+                                <span class="message-erreur">Le quartier est obligatoire.</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ÉTAPE 4 : SÉCURITÉ -->
+                    <section class="etape-formulaire" data-etape="4" data-nom="Sécurité du compte">
+                        <h2>4. Sécurité du compte</h2>
+                        <p class="consigne-etape">Définissez vos identifiants de connexion au portail.</p>
+                        
+                        <div class="grille-champs">
+                            <div class="groupe-champ">
+                                <label for="mot_de_passe">Mot de passe <span class="obligatoire">*</span></label>
+                                <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="Min. 8 caractères" required minlength="8">
+                                <span class="message-erreur">Le mot de passe doit contenir au moins 8 caractères.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="confirmation_passe">Confirmer le mot de passe <span class="obligatoire">*</span></label>
+                                <input type="password" id="confirmation_passe" name="confirmation_passe" placeholder="Répétez le mot de passe" required>
+                                <span class="message-erreur">Les mots de passe ne correspondent pas.</span>
+                            </div>
+                        </div>
+
+                        <div class="groupe-consentement">
+                            <input type="checkbox" id="certification_honneur" name="certification_honneur" required>
+                            <label for="certification_honneur">Je certifie l'exactitude des informations fournies. <span class="obligatoire">*</span></label>
+                            <span class="message-erreur">Vous devez accepter cette déclaration.</span>
+                        </div>
+                    </section>
+
+                    <!-- Boutons de contrôle -->
+                    <footer class="pied-formulaire">
+                        <div class="alignement-gauche">
+                            <button type="button" id="bouton-precedent" class="bouton bouton-secondaire" disabled>Précédent</button>
+                            <a href="index.html" class="lien-annulation">Retour à la connexion</a>
+                        </div>
+                        <button type="button" id="bouton-suivant" class="bouton bouton-principal">Suivant &rarr;</button>
+                    </footer>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- POP-UP MODALE DE RÉUSSITE -->
+    <div id="boite-succes" class="rideau-modale">
+        <div class="carte-modale">
+            <div class="icone-succes">✓</div>
+            <h2>Compte créé avec succès !</h2>
+            <p>Votre compte plaignant a été configuré. Vous allez être redirigé vers l'écran de connexion.</p>
+            <button id="fermer-modale" class="bouton bouton-principal">Se connecter maintenant</button>
+        </div>
+    </div>
+
+    <script src="inscription.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* ==========================================================================
+   FEUILLE DE STYLE DE L'HISTORIQUE (Nomenclature Française & Responsive)
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f3f5;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* --- BARRE DE NAVIGATION STABLE --- */
+.barre-navigation {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.bouton-burger { display: none; }
+.logo-application .texte-logo { font-size: 1.3em; color: #0b3b82; }
+.logo-application .texte-logo strong { font-weight: 800; }
+.liens-navigation { display: flex; gap: 25px; }
+
+.lien-element {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.95em;
+    padding: 8px 12px;
+    transition: color 0.2s;
+}
+.lien-element.actif, .lien-element:hover { color: #0b3b82; }
+
+.utilisateur-barre { display: flex; align-items: center; gap: 15px; }
+.nom-utilisateur { font-weight: 700; font-size: 0.9em; }
+.bouton-deconnexion { color: #dc2626; text-decoration: none; font-size: 0.9em; font-weight: 600; }
+
+/* --- ARCHITECTURE DE LA PAGE --- */
+.conteneur-principal {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Outils de filtrage */
+.section-outils {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.titre-page {
+    color: #0b3b82;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.bloc-filtres {
+    display: flex;
+    gap: 15px;
+}
+
+.bloc-filtres input, .bloc-filtres select {
+    padding: 10px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    color: #1e293b;
+}
+
+.bloc-filtres input { flex: 1; }
+.bloc-filtres select { width: 200px; }
+
+/* Grille de l'historique complet */
+.grille-plaintes-totale {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Style des cartes de plainte fonctionnelles */
+.carte-plainte-historique {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.entete-carte {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reference-plainte { font-weight: 700; color: #0b3b82; font-size: 14px; }
+
+/* Badges de statuts colorés */
+.badge-statut {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.badge-statut.attente { background-color: #f1f5f9; color: #64748b; }
+.badge-statut.traitement { background-color: #fef3c7; color: #d97706; }
+.badge-statut.traite { background-color: #d1fae5; color: #059669; }
+
+.corps-carte .objet-faits { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.corps-carte .date-faits { font-size: 13px; color: #64748b; }
+
+.pied-carte {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 12px;
+    text-align: right;
+}
+
+.lien-details {
+    color: #0b3b82;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* État vide */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #64748b;
+    font-style: italic;
+    background-color: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   MUTATION RESPONSIVE MOBILE (< 768px) - VALIDATION STRICTE
+   ========================================================================== */
+@media (max-width: 768px) {
+    .barre-navigation { padding: 15px 20px; background-color: #0b3b82; height: 65px; border-bottom: none; }
+    .logo-application, .utilisateur-barre { display: none; }
+    .bouton-burger { display: flex; flex-direction: column; justify-content: space-between; width: 24px; height: 16px; background: transparent; border: none; cursor: pointer; padding: 0; z-index: 120; }
+    .bouton-burger span { width: 100%; height: 3px; background-color: #ffffff; border-radius: 2px; transition: all 0.3s ease; }
+
+    .liens-navigation { position: fixed; top: 0; left: -100%; width: 260px; height: 100vh; background-color: #ffffff; flex-direction: column; gap: 0; box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15); transition: left 0.3s ease; z-index: 110; display: flex; padding-top: 60px; }
+    .liens-navigation.active { left: 0; }
+    .lien-element { display: block; color: #1e293b; width: 100%; padding: 16px 24px; border-bottom: 1px solid #f1f5f9; text-decoration: none; font-size: 1.05em; }
+    .lien-element.actif { background-color: rgba(11, 59, 130, 0.05); color: #0b3b82; }
+
+    .bouton-burger.croix span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); background-color: #1e293b; }
+    .bouton-burger.croix span:nth-child(2) { opacity: 0; }
+    .bouton-burger.croix span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); background-color: #1e293b; }
+
+    .conteneur-principal { padding: 20px; margin: 0; gap: 20px; }
+    .bloc-filtres { flex-direction: column; gap: 10px; }
+    .bloc-filtres select { width: 100%; }
+    
+    .grille-plaintes-totale { grid-template-columns: 1fr; } /* Empilement strict vertical pour éviter tout bug */
+}
+
+.lien-element.mobile-uniquement { display: none !important; }
+@media (max-width: 768px) {
+    .lien-element.mobile-uniquement { display: block !important; color: #dc2626 !important; font-weight: bold; margin-top: 10px; }
+}

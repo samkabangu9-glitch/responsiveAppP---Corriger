@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes plaintes - Portail Plaignant</title>
+    <!-- Utilisation du fichier CSS dédié aux listes et historiques -->
+    <link rel="stylesheet" href="tableaux.css">
+</head>
+<body>
+
+    <!-- EN-TÊTE ET BARRE DE NAVIGATION (Identique au Dashboard) -->
+    <header class="barre-navigation">
+        <button class="bouton-burger" id="declencheur-menu" type="button" aria-label="Ouvrir le menu" aria-controls="menu-principal" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="logo-application">
+            <span class="texte-logo">Portail<strong>Plaignant</strong></span>
+        </div>
+
+        <nav class="liens-navigation" id="menu-principal" aria-label="Navigation principale">
+            <a href="dashboard.html" class="lien-element">Tableau de bord</a>
+            <a href="deposer_plainte.html" class="lien-element">Déposer plainte</a>
+            <a href="mes_plaintes.html" class="lien-element actif">Mes plaintes</a>
+            <a href="mon_profil.html" class="lien-element">Profil</a>
+            <a href="index.html" class="lien-element mobile-uniquement">Déconnexion</a>
+        </nav>
+
+        <div class="utilisateur-barre">
+            <span class="nom-utilisateur">Jean Kabamba</span>
+            <a href="index.html" class="bouton-deconnexion">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- CONTENEUR CENTRAL -->
+    <main class="conteneur-principal">
+        
+        <!-- EN-TÊTE DE PAGE ET OUTILS DE FILTRAGE -->
+        <section class="section-outils">
+            <h1 class="titre-page">Historique de mes plaintes</h1>
+            
+            <div class="bloc-filtres">
+                <input type="text" id="recherche-reference" placeholder="Rechercher par référence...">
+                <select id="filtre-statut">
+                    <option value="tous">Tous les statuts</option>
+                    <option value="attente">En attente</option>
+                    <option value="traitement">En traitement</option>
+                    <option value="traite">Traitée</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- ZONE D'AFFICHAGE DES CARTES (Gérée dynamiquement en JS, état vide par défaut) -->
+        <section class="enveloppe-historique">
+            <div class="grille-plaintes-totale" id="conteneur-historique-cartes">
+                <!-- Inséré par le JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Le script de contrôle -->
+    <script src="mes_plaintes.js"></script>
+</body>
+</html>

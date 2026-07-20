@@ -1,0 +1,223 @@
+/* ==========================================================================
+   FEUILLE DE STYLE DU PROFIL (Responsive Strict & Nomenclature Française)
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f3f5;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* --- NAVBAR STRUCTURELLE (Zéro régression) --- */
+.barre-navigation {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.bouton-burger { display: none; }
+.logo-application .texte-logo { font-size: 1.3em; color: #0b3b82; }
+.logo-application .texte-logo strong { font-weight: 800; }
+.liens-navigation { display: flex; gap: 25px; }
+
+.lien-element {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.95em;
+    padding: 8px 12px;
+    transition: color 0.2s;
+}
+.lien-element.actif, .lien-element:hover { color: #0b3b82; }
+
+.utilisateur-barre { display: flex; align-items: center; gap: 15px; }
+.nom-utilisateur { font-weight: 700; font-size: 0.9em; }
+.bouton-deconnexion { color: #dc2626; text-decoration: none; font-size: 0.9em; font-weight: 600; }
+
+/* --- ARCHITECTURE DE PAGE DESKTOP --- */
+.conteneur-principal {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.architecture-profil {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Colonne Gauche : Carte d'identité visuelle */
+.carte-identite-visuelle {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 30px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-defaut {
+    width: 90px;
+    height: 90px;
+    background-color: rgba(11, 59, 130, 0.1);
+    color: #0b3b82;
+    font-size: 2em;
+    font-weight: 800;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.nom-en-gros { font-size: 1.4em; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+.role-statut { font-size: 0.9em; color: #64748b; font-weight: 600; margin-bottom: 20px; }
+
+.bloc-verrou-info {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    padding: 10px;
+}
+.alerte-lecture-seule { font-size: 12px; color: #475569; font-weight: 600; }
+
+/* Colonne Droite : Formulaires */
+.zone-formulaires-profil {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 40px;
+}
+
+.section-profil-bloc {
+    margin-bottom: 35px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 25px;
+}
+
+.section-profil-bloc:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.section-profil-bloc h3 {
+    font-size: 1.1em;
+    color: #0b3b82;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.grille-champs-profil {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.groupe-champ-profil {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.groupe-champ-profil label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.groupe-champ-profil input {
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    color: #1e293b;
+    background-color: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.groupe-champ-profil input:focus:not(.champ-verrouille) {
+    border-color: #0b3b82;
+}
+
+/* Style spécifique pour la lecture seule */
+.champ-verrouille {
+    background-color: #f1f5f9 !important;
+    color: #64748b !important;
+    cursor: not-allowed;
+    border-color: #e2e8f0 !important;
+}
+
+.obligatoire { color: #dc2626; }
+
+/* Bouton enregistrer */
+.zone-action-profil {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.bouton-sauvegarder {
+    background-color: #0b3b82;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bouton-sauvegarder:hover { background-color: #072756; }
+
+/* ==========================================================================
+   STYLE RESPONSIVE MOBILE SANS DOUBLON DE DECONNEXION PC
+   ========================================================================== */
+@media (max-width: 768px) {
+    .barre-navigation { padding: 15px 20px; background-color: #0b3b82; height: 65px; border-bottom: none; }
+    .logo-application, .utilisateur-barre { display: none; }
+    
+    .bouton-burger { display: flex; flex-direction: column; justify-content: space-between; width: 24px; height: 16px; background: transparent; border: none; cursor: pointer; padding: 0; z-index: 120; }
+    .bouton-burger span { width: 100%; height: 3px; background-color: #ffffff; border-radius: 2px; transition: all 0.3s ease; }
+
+    .liens-navigation { position: fixed; top: 0; left: -100%; width: 260px; height: 100vh; background-color: #ffffff; flex-direction: column; gap: 0; box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15); transition: left 0.3s ease; z-index: 110; display: flex; padding-top: 60px; }
+    .liens-navigation.active { left: 0; }
+    .lien-element { display: block; color: #1e293b; width: 100%; padding: 16px 24px; border-bottom: 1px solid #f1f5f9; text-decoration: none; font-size: 1.05em; }
+    .lien-element.actif { background-color: rgba(11, 59, 130, 0.05); color: #0b3b82; }
+
+    .bouton-burger.croix span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); background-color: #1e293b; }
+    .bouton-burger.croix span:nth-child(2) { opacity: 0; }
+    .bouton-burger.croix span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); background-color: #1e293b; }
+
+    .conteneur-principal { padding: 15px; margin: 0; }
+    .architecture-profil { grid-template-columns: 1fr; gap: 20px; }
+    .zone-formulaires-profil { padding: 20px; }
+    .grille-champs-profil { grid-template-columns: 1fr; }
+    .groupe-champ-profil[style*="grid-column"] { grid-column: span 1 !important; }
+    .bouton-sauvegarder { width: 100%; }
+}
+
+/* Gestion du masquage absolu du doublon de déconnexion */
+.lien-element.mobile-uniquement { display: none !important; }
+@media (max-width: 768px) {
+    .lien-element.mobile-uniquement { display: block !important; color: #dc2626 !important; font-weight: bold; margin-top: 10px; }
+}

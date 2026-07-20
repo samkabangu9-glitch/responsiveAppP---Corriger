@@ -1,0 +1,376 @@
+/* ==========================================================================
+   FEUILLE DE STYLE UNIQUE ET UNIFIÉE (Navbar + Formulaires + Jauge)
+   ========================================================================== */
+
+/* --- Réinitialisation et Variables --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgba(11, 59, 130, 0.08);
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   STYLE DE LA BARRE DE NAVIGATION (PC)
+   ========================================================================== */
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+/* Bouton menu burger (masqué sur ordinateur) */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 120;
+}
+
+.burger-menu span {
+    width: 100%;
+    height: 3px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand .logo-text {
+    font-size: 1.3em;
+    color: #0b3b82;
+}
+
+.navbar-brand .logo-text strong {
+    font-weight: 800;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.95em;
+    padding: 8px 12px;
+    transition: color 0.2s;
+}
+
+.nav-item.active, .nav-item:hover {
+    color: #0b3b82;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-name {
+    font-weight: 700;
+    font-size: 0.9em;
+    color: #1e293b;
+}
+
+.btn-logout {
+    color: #dc2626;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   STYLE DU FORMULAIRE ET DU STEPPER D'INSCRIPTION / PLAINTE (PC)
+   ========================================================================== */
+.zone-inscription {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.conteneur-formulaire-multi-etapes {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 600px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.barre-laterale-progression {
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.entete-progression {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.texte-etape-actuelle {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nom-etape-actuelle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0b3b82;
+}
+
+.conteneur-barre-fond {
+    background-color: #e2e8f0;
+    width: 100%;
+    height: 6px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.jauge-progression-active {
+    background-color: #0b3b82;
+    width: 0%;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liste-etapes-pc {
+    list-style: none;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.element-etape-pc {
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.element-etape-pc.actif {
+    color: #1e293b;
+}
+
+.zone-champs-formulaire {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.titre-principal-page {
+    color: #0b3b82;
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 24px;
+    border-bottom: 2px solid rgba(11, 59, 130, 0.08);
+    padding-bottom: 12px;
+}
+
+.etape-formulaire { display: none; }
+.etape-formulaire.active { display: block; animation: apparition 0.4s ease-in-out; }
+
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 { font-size: 20px; font-weight: 700; color: #0b3b82; margin-bottom: 6px; }
+.consigne-etape { font-size: 14px; color: #64748b; margin-bottom: 30px; }
+
+.grille-champs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 20px;
+}
+
+.groupe-champ { display: flex; flex-direction: column; gap: 6px; }
+.groupe-champ label { font-size: 14px; font-weight: 600; color: #0b3b82; }
+.obligatoire { color: #dc2626; }
+
+input, select, textarea {
+    padding: 8px 2px;
+    border: none;
+    border-bottom: 1.5px solid #0b3b82;
+    outline: none;
+    background-color: transparent;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e293b;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+textarea {
+    max-width: 100%;
+    background-color: #f8fafc;
+    border-radius: 6px 6px 0 0;
+    padding: 12px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus { border-bottom-color: #072756; }
+
+/* Correctifs d'erreur */
+.groupe-champ.invalide input, .groupe-champ.invalide select, .groupe-champ.invalide textarea {
+    border-bottom-color: #dc2626;
+    background-color: #fff5f5;
+}
+
+.message-erreur {
+    display: none;
+    font-size: 12px;
+    color: #dc2626;
+    margin-top: 4px;
+}
+
+.groupe-champ.invalide .message-erreur, .groupe-consentement.invalide .message-erreur { display: block; }
+.groupe-consentement { margin-top: 25px; display: flex; flex-direction: column; gap: 6px; }
+.groupe-consentement label { font-size: 13.5px; cursor: pointer; }
+.groupe-consentement input { width: auto; margin-right: 8px; transform: scale(1.1); }
+
+/* Zones optionnelles spécifiques (Preuves / Alertes) */
+.input-fichier-zone { border: 2px dashed #0b3b82; padding: 20px; border-radius: 8px; background-color: rgba(11, 59, 130, 0.02); }
+.texte-aide { font-size: 11px; color: #64748b; margin-top: 4px; }
+.boite-alerte-rouge { background-color: #fef2f2; border-left: 4px solid #dc2626; padding: 15px; border-radius: 4px; margin-bottom: 20px; }
+.boite-alerte-rouge p { font-size: 13px; color: #991b1b; line-height: 1.4; }
+
+/* Pied de page et Boutons */
+.pied-formulaire { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 24px; margin-top: auto; }
+.alignement-gauche { display: flex; align-items: center; gap: 20px; }
+.lien-annulation { color: #64748b; text-decoration: none; font-size: 0.95em; font-weight: 600; }
+.lien-annulation:hover { color: #dc2626; text-decoration: underline; }
+
+.bouton { padding: 12px 26px; font-size: 14px; font-weight: bold; border-radius: 5px; cursor: pointer; border: none; transition: all 0.2s; }
+.bouton-secondaire { background-color: #cbd5e1; color: #334155; }
+.bouton-secondaire:hover:not(:disabled) { background-color: #94a3b8; }
+.bouton-secondaire:disabled { opacity: 0.4; cursor: not-allowed; }
+.bouton-principal { background-color: #0b3b82; color: #ffffff; }
+.bouton-principal:hover { background-color: #072756; }
+
+/* Modale */
+.rideau-modale { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(11, 59, 130, 0.4); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.rideau-modale.actif { opacity: 1; pointer-events: auto; }
+.carte-modale { background-color: #ffffff; padding: 40px; border-radius: 12px; max-width: 450px; width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+.icone-succes { width: 60px; height: 60px; background-color: #10b981; color: white; font-size: 30px; font-weight: bold; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px auto; }
+.carte-modale h2 { color: #0b3b82; margin-bottom: 12px; }
+.carte-modale p { color: #64748b; font-size: 14px; margin-bottom: 24px; line-height: 1.6; }
+
+/* ==========================================================================
+   SECTION RESPONSIVE UNIFIÉE SANS CHEVAUCHEMENT (ÉCRANS MOBILES < 800px)
+   ========================================================================== */
+@media (max-width: 800px) {
+    
+    /* 1. Mutation de la barre de navigation sur Smartphone */
+    .navbar {
+        padding: 15px 20px;
+        background-color: #0b3b82; /* Fond bleu uni impeccable */
+        border-bottom: none;
+        height: 65px;
+    }
+    .navbar-brand, .navbar-user { display: none; } /* Masquage pour l'iPhone */
+    .burger-menu { display: flex; } /* Rendre le bouton burger blanc visible */
+
+    /* Animation du volet de menu mobile */
+    .navbar-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 260px;
+        height: 100vh;
+        background-color: #ffffff;
+        flex-direction: column;
+        gap: 0;
+        padding: 70px 0 20px 0;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+        transition: left 0.3s ease;
+    }
+    .navbar-links.active { left: 0; }
+    
+    .nav-item { 
+        display: block !important;
+        color: #1e293b !important; 
+        width: 100%; 
+        border-bottom: 1px solid #f1f5f9; 
+        padding: 16px 24px; 
+    }
+    .nav-item.active { background-color: rgba(11, 59, 130, 0.05); color: #0b3b82 !important; }
+
+    /* Animation Burger en croix (X) */
+    .burger-menu.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); background-color: #1e293b; }
+    .burger-menu.active span:nth-child(2) { opacity: 0; }
+    .burger-menu.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); background-color: #1e293b; }
+
+    /* 2. Mutation de la carte de formulaire */
+    .conteneur-formulaire-multi-etapes {
+        grid-template-columns: 1fr;
+    }
+
+    /* La jauge passe horizontalement en haut du formulaire mobile */
+    .barre-laterale-progression {
+        border-right: none;
+        border-bottom: 1px solid #f1f5f9;
+        padding: 24px 24px 16px 24px;
+        gap: 12px;
+    }
+    .liste-etapes-pc { display: none; } /* Masquage de la liste textuelle */
+
+    .zone-champs-formulaire { padding: 24px; }
+    .grille-champs { grid-template-columns: 1fr; gap: 20px; }
+    .grille-champs .groupe-champ[style*="grid-column"] { grid-column: span 1 !important; }
+
+    .pied-formulaire { flex-direction: column-reverse; gap: 16px; margin-top: 30px; }
+    .alignement-gauche { width: 100%; justify-content: space-between; }
+    .bouton-principal { width: 100%; text-align: center; }
+}
+
+/* ==========================================================================
+   CORRECTION CHIRURGICALE DU DOUBLON SUR PC - DÉPÔT DE PLAINTE
+   ========================================================================== */
+
+/* Masquage absolu de la déconnexion mobile sur grand écran */
+.navbar-links .nav-item.mobile-uniquement {
+    display: none !important;
+}
+
+/* Affichage ciblé et forcé uniquement en mode mobile à l'intérieur du volet */
+@media (max-width: 800px) {
+    .navbar-links .nav-item.mobile-uniquement {
+        display: block !important;
+        color: #dc2626 !important;
+        font-weight: bold !important;
+    }
+}

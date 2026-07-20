@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - Portail Plaignant</title>
+    <link rel="stylesheet" href="profil.css">
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION -->
+    <header class="barre-navigation">
+        <button class="bouton-burger" id="declencheur-menu" type="button" aria-label="Ouvrir le menu" aria-controls="menu-principal" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="logo-application">
+            <span class="texte-logo">Portail<strong>Plaignant</strong></span>
+        </div>
+
+        <nav class="liens-navigation" id="menu-principal" aria-label="Navigation principale">
+            <a href="dashboard.html" class="lien-element">Tableau de bord</a>
+            <a href="deposer_plainte.html" class="lien-element">Déposer plainte</a>
+            <a href="mes_plaintes.html" class="lien-element">Mes plaintes</a>
+            <a href="mon_profil.html" class="lien-element actif">Profil</a>
+            <a href="index.html" class="lien-element mobile-uniquement">Déconnexion</a>
+        </nav>
+
+        <div class="utilisateur-barre">
+            <span class="nom-utilisateur">Jean Kabamba</span>
+            <a href="index.html" class="bouton-deconnexion">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- CONTENEUR PRINCIPAL -->
+    <main class="conteneur-principal">
+        <div class="architecture-profil">
+            
+            <!-- COLONNE GAUCHE : AVATAR -->
+            <aside class="carte-identite-visuelle">
+                <div class="avatar-defaut">JK</div>
+                <h2 class="nom-en-gros">Jean Kabamba</h2>
+                <p class="role-statut">Citoyen connecté</p>
+            </aside>
+
+            <!-- COLONNE DROITE : FORMULAIRES DE MODIFICATION -->
+            <div class="zone-formulaires-profil">
+                <form id="formulaire-profil-coordonnees">
+                    
+                    <!-- SECTION 1 : ÉTAT CIVIL (Lecture seule) -->
+                    <section class="section-profil-bloc">
+                        <h3>Informations personnelles</h3>
+                        <div class="grille-champs-profil">
+                            <div class="groupe-champ-profil" style="grid-column: span 2;">
+                                <label>Nom complet</label>
+                                <input type="text" value="Jean Kabamba" readonly class="champ-verrouille">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2 : COORDONNÉES (Modifiables) -->
+                    <section class="section-profil-bloc">
+                        <h3>Coordonnées de contact</h3>
+                        <div class="grille-champs-profil">
+                            <div class="groupe-champ-profil">
+                                <label for="profil-telephone">Numéro de téléphone <span class="obligatoire">*</span></label>
+                                <input type="tel" id="profil-telephone" value="+243 812 345 678" required>
+                            </div>
+                            <div class="groupe-champ-profil">
+                                <label for="profil-email">Adresse e-mail <span class="obligatoire">*</span></label>
+                                <input type="email" id="profil-email" value="jean.kabamba@univ.cd" required>
+                            </div>
+                            <div class="groupe-champ-profil" style="grid-column: span 2;">
+                                <label for="profil-adresse">Adresse de résidence actuelle <span class="obligatoire">*</span></label>
+                                <input type="text" id="profil-adresse" value="Av. du Livre, Q/ Gombe, C/ Gombe, Kinshasa" required>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3 : SÉCURITÉ -->
+                    <section class="section-profil-bloc">
+                        <h3>Sécurité du compte</h3>
+                        <div class="grille-champs-profil">
+                            <div class="groupe-champ-profil">
+                                <label for="ancien-mdp">Ancien mot de passe</label>
+                                <input type="password" id="ancien-mdp" placeholder="••••••••">
+                            </div>
+                            <div class="groupe-champ-profil">
+                                <label for="nouveau-mdp">Nouveau mot de passe</label>
+                                <input type="password" id="nouveau-mdp" placeholder="Minimum 8 caractères">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BOUTON D'ACTION -->
+                    <footer class="zone-action-profil">
+                        <button type="submit" class="bouton-sauvegarder">Enregistrer les modifications</button>
+                    </footer>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="mon_profil.js"></script>
+</body>
+</html>

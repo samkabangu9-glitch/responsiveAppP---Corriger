@@ -1,0 +1,41 @@
+/* --- Squelette Agent : Layout Principal --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f8fafc; display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar { width: 260px; background-color: #0b3b82; color: white; display: flex; flex-direction: column; padding: 20px; }
+.sidebar-logo { font-size: 1.5em; font-weight: 800; margin-bottom: 40px; }
+.menu-item { padding: 15px; color: #cbd5e1; text-decoration: none; display: flex; align-items: center; gap: 10px; border-radius: 6px; transition: 0.2s; }
+.menu-item:hover, .menu-item.actif { background-color: rgba(255,255,255,0.1); color: white; }
+
+/* Contenu principal */
+.main-content { flex: 1; padding: 30px; display: flex; flex-direction: column; gap: 20px; }
+.header-agent { display: flex; justify-content: space-between; align-items: center; }
+
+/* Blocs statistiques (les 4 cartes) */
+.kpi-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.kpi-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.kpi-value { font-size: 1.8em; font-weight: bold; color: #0b3b82; }
+
+/* Zone Tableau */
+.table-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+
+button:focus-visible, a:focus-visible, select:focus-visible {
+    outline: 3px solid rgba(11, 59, 130, 0.35);
+    outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+    body { display: block; }
+    .sidebar { width: 100%; padding: 16px 20px; }
+    .sidebar-logo { margin-bottom: 12px; }
+    .sidebar nav { display: flex; gap: 6px; overflow-x: auto; }
+    .menu-item { flex: 0 0 auto; padding: 10px 12px; }
+    .main-content { padding: 20px 15px; }
+    .header-agent { align-items: flex-start; }
+    .kpi-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .table-container { overflow-x: auto; padding: 15px; }
+    .table-container table { min-width: 620px; }
+}

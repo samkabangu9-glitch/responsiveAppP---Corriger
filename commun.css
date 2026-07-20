@@ -1,0 +1,98 @@
+/* ==========================================================================
+   STYLE APPLICATION : ARCHITECTURE COMMUNE ET BARRE DE NAVIGATION
+   ========================================================================== */
+
+/* Réinitialisation complète des marges et dimensionnement prévisible */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: rgba(11, 59, 130, 0.08); /* Fond bleu transparent (8%) */
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* --- DESIGN DE LA NAVBAR (VERSION ORDINATEUR) --- */
+.barre-navigation {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Bouton burger masqué par défaut sur grand écran */
+.declencheur-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.declencheur-burger span {
+    width: 100%;
+    height: 3px;
+    background-color: #ffffff; /* Les lignes deviendront blanches sur le fond bleu mobile */
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.logo-application { font-size: 1.3em; color: #0b3b82; }
+.logo-application strong { font-weight: 800; }
+.liens-navigation { display: flex; gap: 25px; align-items: center; }
+
+.lien-menu {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.95em;
+    padding: 8px 12px;
+    transition: color 0.2s;
+}
+
+.lien-menu.actif, .lien-menu:hover { color: #0b3b82; }
+.lien-menu.mobile-uniquement { display: none; } /* Masqué sur ordinateur */
+
+.bloc-utilisateur { display: flex; align-items: center; gap: 15px; }
+.nom-utilisateur { font-weight: 700; font-size: 0.9em; }
+.bouton-deconnexion { color: #dc2626; text-decoration: none; font-size: 0.9em; font-weight: 600; }
+
+/* --- ADAPTATION RESPONSIVE (MOBILE & IPHONE < 768px) --- */
+@media (max-width: 768px) {
+    .barre-navigation { padding: 15px 20px; background-color: #0b3b82; height: 65px; border-bottom: none; }
+    .logo-application, .bloc-utilisateur { display: none; } /* Suppression des éléments lourds */
+    .declencheur-burger { display: flex; } /* Affichage du bouton burger */
+
+    /* Transformation de la liste de liens en volet mobile coulissant */
+    .liens-navigation {
+        position: fixed; top: 0; left: -100%; width: 260px; height: 100vh;
+        background-color: #ffffff; flex-direction: column; align-items: flex-start;
+        padding: 70px 0 20px 0; box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+        transition: left 0.3s ease;
+        gap: 0;
+    }
+    
+    .liens-navigation.ouvert { left: 0; } /* Classe activée par le JavaScript */
+    .lien-menu { color: #1e293b; width: 100%; border-bottom: 1px solid #f1f5f9; padding: 16px 24px; display: block; }
+    .lien-menu.actif { background-color: rgba(11, 59, 130, 0.05); color: #0b3b82; }
+    
+    /* Bouton déconnexion inséré logiquement dans le menu mobile */
+    .lien-menu.mobile-uniquement { display: block; color: #dc2626; font-weight: 700; }
+
+    /* Animation du burger en croix de fermeture */
+    .declencheur-burger.croix span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); background-color: #1e293b; }
+    .declencheur-burger.croix span:nth-child(2) { opacity: 0; }
+    .declencheur-burger.croix span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); background-color: #1e293b; }
+}

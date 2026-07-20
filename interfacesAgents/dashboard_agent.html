@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface Agent</title>
+    <!-- On lie les fichiers CSS que nous avons créés -->
+    <link rel="stylesheet" href="agent_layout.css">
+    <link rel="stylesheet" href="secretaire.css">
+</head>
+<body>
+    <!-- Sidebar commune à tous les agents -->
+    <div class="sidebar">
+        <div class="sidebar-logo">Police-Gestion</div>
+        <nav>
+            <a href="#" class="menu-item actif">Tableau de bord</a>
+            <a href="#" class="menu-item">Dossiers</a>
+            <a href="#" class="menu-item">Statistiques</a>
+            <a href="#" class="menu-item" style="margin-top: auto;">Déconnexion</a>
+        </nav>
+    </div>
+
+    <!-- Zone de contenu principale -->
+    <div class="main-content">
+        <header class="header-agent">
+            <h1>Espace de travail</h1>
+        </header>
+
+        <!-- Ici, tu inséreras les tableaux spécifiques à chaque rôle -->
+        <div class="table-container">
+            <h3>Contenu dynamique selon l'agent</h3>
+            <p>Cette zone changera en fonction de la mission (Secrétaire, Officier, OPJ ou Enquêteur).</p>
+        </div>
+    </div>
+</body>
+</html>

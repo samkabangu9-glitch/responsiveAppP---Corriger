@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- Balise vitale pour le responsive mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déposer une plainte - Portail Plaignant</title>
+    <!-- Un seul fichier CSS appelé ici pour limiter le nombre de fichiers -->
+    <link rel="stylesheet" href="inscription.css">
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION GLOBALE -->
+    <header class="navbar">
+        <!-- Bouton Menu Burger : Reçoit l'ID 'burger-toggle' pour le JS -->
+        <button class="burger-menu" id="burger-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="nav-menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="navbar-brand">
+            <span class="logo-text">Portail<strong>Plaignant</strong></span>
+        </div>
+        <!-- Liste des liens : Reçoit l'ID 'nav-menu' pour le JS -->
+        <nav class="navbar-links" id="nav-menu" aria-label="Navigation principale">
+            <a href="dashboard.html" class="nav-item">Tableau de bord</a>
+            <a href="deposer_plainte.html" class="nav-item active">Déposer plainte</a>
+            <a href="mes_plaintes.html" class="nav-item">Mes plaintes</a>
+            <a href="mon_profil.html" class="nav-item">Profil</a>
+            <!-- RECTIFICATION EFFECTUÉE : Ajout de la déconnexion mobile pour l'interface de dépôt -->
+            <a href="index.html" class="nav-item mobile-uniquement">Déconnexion</a>
+        </nav>
+        <div class="navbar-user">
+            <span class="user-name">Jean Kabamba</span>
+            <a href="index.html" class="btn-logout">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- ZONE DU FORMULAIRE -->
+    <main class="zone-inscription" style="min-height: calc(100vh - 65px);">
+        <div class="conteneur-formulaire-multi-etapes">
+            
+            <!-- BARRE DE PROGRESSION -->
+            <aside class="barre-laterale-progression">
+                <div class="entete-progression">
+                    <span class="texte-etape-actuelle">Étape <span id="indicateur-chiffre">1</span> sur 5</span>
+                    <span class="nom-etape-actuelle" id="nom-etape-texte">Détails de l'incident</span>
+                </div>
+                
+                <div class="conteneur-barre-fond">
+                    <div class="jauge-progression-active" id="barre-active"></div>
+                </div>
+
+                <ul class="liste-etapes-pc">
+                    <li class="element-etape-pc actif" data-etape-num="1">1. Les Faits</li>
+                    <li class="element-etape-pc" data-etape-num="2">2. Description</li>
+                    <li class="element-etape-pc" data-etape-num="3">3. Implications</li>
+                    <li class="element-etape-pc" data-etape-num="4">4. Preuves</li>
+                    <li class="element-etape-pc" data-etape-num="5">5. Validation</li>
+                </ul>
+            </aside>
+
+            <!-- FORMULAIRE DYNAMIQUE -->
+            <div class="zone-champs-formulaire">
+                <h1 class="titre-principal-page">Déposer une plainte</h1>
+
+                <form id="formulaire-plainte" novalidate>
+                    
+                    <!-- ÉTAPE 1 : LES FAITS -->
+                    <section class="etape-formulaire active" data-etape="1" data-nom="Détails de l'incident">
+                        <h2>1. Détails de l'incident</h2>
+                        <p class="consigne-etape">Précisez la nature de l'infraction, le moment et l'endroit des faits.</p>
+                        
+                        <div class="grille-champs">
+                            <div class="groupe-champ">
+                                <label for="nature_infraction">Nature de l'infraction <span class="obligatoire">*</span></label>
+                                <select id="nature_infraction" name="nature_infraction" required>
+                                    <option value="" disabled selected>Sélectionnez le type d'infraction</option>
+                                    <option value="vol">Vol / Cambriolage</option>
+                                    <option value="agression">Agression physique</option>
+                                    <option value="escroquerie">Escroquerie / Fraude</option>
+                                    <option value="menaces">Menaces / Harcèlement</option>
+                                    <option value="autre">Autre délit</option>
+                                </select>
+                                <span class="message-erreur">Veuillez sélectionner la nature de l'infraction.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="date_heure_faits">Date et heure des faits <span class="obligatoire">*</span></label>
+                                <input type="datetime-local" id="date_heure_faits" name="date_heure_faits" required>
+                                <span class="message-erreur">La date et l'heure sont obligatoires.</span>
+                            </div>
+                            <div class="groupe-champ" style="grid-column: span 2;">
+                                <label for="lieu_faits">Lieu précis (Commune, Quartier, Avenue) <span class="obligatoire">*</span></label>
+                                <input type="text" id="lieu_faits" name="lieu_faits" placeholder="Ex: Gombe, Quartier Fleuve, Av. Progrès" required>
+                                <span class="message-erreur">Le lieu de l'incident est obligatoire.</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ÉTAPE 2 : DESCRIPTION -->
+                    <section class="etape-formulaire" data-etape="2" data-nom="Description détaillée des faits">
+                        <h2>2. Description détaillée des faits</h2>
+                        <p class="consigne-etape">Racontez le déroulement de l'événement de manière précise.</p>
+                        
+                        <div class="grille-champs" style="grid-template-columns: 1fr;">
+                            <div class="groupe-champ">
+                                <label for="objet_plainte">Objet ou titre de la plainte <span class="obligatoire">*</span></label>
+                                <input type="text" id="objet_plainte" name="objet_plainte" placeholder="Ex: Vol de sac à main" required>
+                                <span class="message-erreur">L'objet de la plainte est obligatoire.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="description_details">Récit détaillé des événements <span class="obligatoire">*</span></label>
+                                <textarea id="description_details" name="description_details" rows="5" placeholder="Décrivez précisément ce qui s'est passé..." required></textarea>
+                                <span class="message-erreur">Veuillez rédiger la description des faits.</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ÉTAPE 3 : IMPLICATIONS -->
+                    <section class="etape-formulaire" data-etape="3" data-nom="Personnes concernées">
+                        <h2>3. Personnes concernées</h2>
+                        <p class="consigne-etape">Renseignez des détails sur le suspect ou les éventuels témoins.</p>
+                        
+                        <div class="grille-champs">
+                            <div class="groupe-champ">
+                                <label for="connaissance_auteur">L'auteur est-il identifié ? <span class="obligatoire">*</span></label>
+                                <select id="connaissance_auteur" name="connaissance_auteur" required>
+                                    <option value="" disabled selected>Faites un choix</option>
+                                    <option value="inconnu">Non, auteur inconnu (Plainte contre X)</option>
+                                    <option value="connu">Oui, je connais son identité</option>
+                                </select>
+                                <span class="message-erreur">Veuillez renseignez ce champ.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="description_auteur">Signalement ou identité de l'auteur</label>
+                                <input type="text" id="description_auteur" name="description_auteur" placeholder="Nom, description...">
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="presence_temoins">Y avait-il des témoins ? <span class="obligatoire">*</span></label>
+                                <select id="presence_temoins" name="presence_temoins" required>
+                                    <option value="" disabled selected>Faites un choix</option>
+                                    <option value="non">Non, aucun témoin</option>
+                                    <option value="oui">Oui, témoins présents</option>
+                                </select>
+                                <span class="message-erreur">Veuillez préciser s'il y avait des témoins.</span>
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="details_temoins">Identité et contact des témoins</label>
+                                <input type="text" id="details_temoins" name="details_temoins" placeholder="Noms ou numéros...">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ÉTAPE 4 : PREUVES -->
+                    <section class="etape-formulaire" data-etape="4" data-nom="Ajouter des preuves">
+                        <h2>4. Ajouter des preuves (Optionnel)</h2>
+                        <p class="consigne-etape">Ajoutez tout document ou fichier utile au traitement de votre dossier.</p>
+                        
+                        <div class="grille-champs" style="grid-template-columns: 1fr;">
+                            <div class="groupe-champ">
+                                <label for="fichiers_preuves">Sélectionner des fichiers de preuve</label>
+                                <input type="file" id="fichiers_preuves" name="fichiers_preuves" multiple accept=".jpg,.jpeg,.png,.pdf,application/pdf,image/jpeg,image/png" class="input-fichier-zone">
+                                <p class="texte-aide">Formats acceptés : JPG, PNG, PDF. Taille maximale : 5 Mo par fichier.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ÉTAPE 5 : VALIDATION -->
+                    <section class="etape-formulaire" data-etape="5" data-nom="Vérification et engagement">
+                        <h2>5. Vérification et engagement légal</h2>
+                        <p class="consigne-etape">Relisez attentivement vos déclarations avant de soumettre le dossier.</p>
+                        
+                        <div class="boite-alerte-rouge">
+                            <p><strong>Attention :</strong> Toute fausse déclaration vous expose à des poursuites judiciaires.</p>
+                        </div>
+
+                        <div class="groupe-consentement">
+                            <input type="checkbox" id="engagement_honneur" name="engagement_honneur" required>
+                            <label for="engagement_honneur">Je certifie sur l'honneur l'exactitude des informations saisies. <span class="obligatoire">*</span></label>
+                            <span class="message-erreur">Vous devez certifier vos déclarations.</span>
+                        </div>
+                    </section>
+
+                    <!-- PIED DE FORMULAIRE -->
+                    <footer class="pied-formulaire">
+                        <div class="alignement-gauche">
+                            <button type="button" id="bouton-precedent" class="bouton bouton-secondaire" disabled>Précédent</button>
+                            <a href="dashboard.html" class="lien-annulation">Abandonner</a>
+                        </div>
+                        <button type="button" id="bouton-suivant" class="bouton bouton-principal">Suivant &rarr;</button>
+                    </footer>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- BOITE MODALE DE RÉUSSITE -->
+    <div id="boite-succes" class="rideau-modale">
+        <div class="carte-modale">
+            <div class="icone-succes">✓</div>
+            <h2>Plainte envoyée avec succès !</h2>
+            <p>Votre dépôt de plainte a bien été enregistré. Redirection en cours...</p>
+            <button id="fermer-modale" class="bouton bouton-principal">Retour au tableau de bord</button>
+        </div>
+    </div>
+
+    <script src="deposer_plainte.js"></script>
+</body>
+</html>

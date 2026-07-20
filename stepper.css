@@ -1,0 +1,29 @@
+/* Placé dans un fichier autonome pour les formulaires d'inscription ou de dépôt */
+.container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 1150px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Mode Mobile */
+@media (max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr; /* Aligné sur un seul bloc vertical */
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        flex-direction: row; /* Alignement horizontal des étapes */
+        justify-content: space-between;
+        padding: 15px;
+        overflow-x: auto; /* Défilement horizontal si l'écran est trop petit */
+    }
+
+    .step-desc { display: none; } /* On masque la description longue sur mobile */
+    .form-grid { grid-template-columns: 1fr; } /* Les formulaires passent sur 1 seule colonne */
+}

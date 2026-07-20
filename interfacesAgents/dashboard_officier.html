@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Officier Supérieur</title>
+    <link rel="stylesheet" href="agent_layout.css">
+    <link rel="stylesheet" href="secretaire.css">
+</head>
+<body>
+    <!-- Sidebar commune (identique au secrétaire) -->
+    <div class="sidebar">
+        <div class="sidebar-logo">Police-Gestion</div>
+        <nav>
+            <a href="#" class="menu-item actif">Tableau de bord</a>
+            <a href="#" class="menu-item">Dossiers à affecter</a>
+            <a href="#" class="menu-item">Suivi Enquêtes</a>
+            <a href="#" class="menu-item" style="margin-top: auto;">Déconnexion</a>
+        </nav>
+    </div>
+
+    <!-- Contenu Officier -->
+    <div class="main-content">
+        <header class="header-agent">
+            <h1>Bon retour, Officier Supérieur !</h1>
+        </header>
+
+        <div class="kpi-container">
+            <div class="kpi-card"><div class="kpi-value">5</div><div>À affecter</div></div>
+            <div class="kpi-card"><div class="kpi-value">12</div><div>Enquêtes en cours</div></div>
+        </div>
+
+        <div class="table-container">
+            <h3>Dossiers validés par le secrétariat</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Réf</th>
+                        <th>Nature</th>
+                        <th>Date Validation</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>PL-2026-001</td>
+                        <td>Vol de véhicule</td>
+                        <td>19/07/2026</td>
+                        <td>
+                            <button class="btn-action" onclick="ouvrirModaleAffectation('PL-2026-001')">Affecter</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modale d'affectation -->
+    <div id="modale-affectation" class="rideau-modale">
+        <div class="carte-modale">
+            <h3>Affecter à un service</h3>
+            <select id="select-acteur" style="width:100%; padding:10px; margin:15px 0;">
+                <option value="">Choisir un service...</option>
+                <option value="OPJ">OPJ</option>
+                <option value="Enqueteur">Enquêteur</option>
+            </select>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button onclick="fermerModaleAffectation()">Annuler</button>
+                <button class="btn-action" onclick="confirmerAffectation()">Affecter</button>
+            </div>
+        </div>
+    </div>
+    <script src="officier.js"></script>
+</body>
+</html>

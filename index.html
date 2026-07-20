@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Plaignant</title>
+    <link rel="stylesheet" href="connexion.css">
+</head>
+<body>
+    <main class="auth-container">
+        <form id="login-form" action="" class="login-form" novalidate>
+            <h1 class="connexion">Connexion</h1>
+            
+            <div class="form-group-login">
+                <label class="sr-only" for="nomUser">Nom d'utilisateur</label>
+                <input type="text" name="nomUser" id="nomUser" required autocomplete="username" placeholder="Nom d'utilisateur" aria-describedby="erreur-nomUser">
+                <span class="error-message" id="erreur-nomUser" aria-live="polite">Le nom d'utilisateur est requis.</span>
+            </div>
+            
+            <div class="form-group-login">
+                <label class="sr-only" for="email">E-mail</label>
+                <input type="email" name="email" id="email" required autocomplete="email" placeholder="E-mail" aria-describedby="erreur-email">
+                <span class="error-message" id="erreur-email" aria-live="polite">Veuillez entrer un e-mail valide.</span>
+            </div>
+            
+            <div class="form-group-login">
+                <label class="sr-only" for="mdp">Mot de passe</label>
+                <input type="password" name="mdp" id="mdp" required autocomplete="current-password" placeholder="Mot de passe" aria-describedby="erreur-mdp">
+                <span class="error-message" id="erreur-mdp" aria-live="polite">Le mot de passe est obligatoire.</span>
+            </div>
+            
+            <button type="button" class="forgot-password" id="mot-de-passe-oublie">Mot de passe oublié ?</button>
+            <button class="btnSeConnecter" type="submit">Se connecter</button>
+            <p class="switch-auth">Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
+        </form>
+    </main>
+    <script src="login.js"></script>
+</body>
+</html>
