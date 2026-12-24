@@ -1,10 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
     const formulaire = document.getElementById("login-form");
     const oubli = document.getElementById("mot-de-passe-oublie");
+    const erreurConnexion = document.getElementById("erreur-connexion");
+
+    function afficherErreurConnexion(message) {
+        if (!erreurConnexion) return;
+        erreurConnexion.textContent = message;
+        erreurConnexion.classList.toggle("visible", Boolean(message));
+    }
 
     formulaire?.addEventListener("submit", (event) => {
         event.preventDefault();
         let valide = true;
+        afficherErreurConnexion("");
 
         formulaire.querySelectorAll("input[required]").forEach((champ) => {
             const groupe = champ.closest(".form-group-login");
@@ -14,8 +22,27 @@ document.addEventListener("DOMContentLoaded", () => {
             valide &&= estValide;
         });
 
-        if (valide) window.location.href = "dashboard.html";
-        else formulaire.querySelector("input[aria-invalid='true']")?.focus();
+        if (!valide) {
+            formulaire.querySelector("input[aria-invalid='true']")?.focus();
+            return;
+        }
+
+        const compteEnregistre = JSON.parse(localStorage.getItem("comptePlaignant") || "null");
+        const email = formulaire.elements.email.value.trim().toLowerCase();
+        const motDePasse = formulaire.elements.mdp.value;
+
+        if (!compteEnregistre) {
+            afficherErreurConnexion("Aucun compte n'est enregistré. Créez d'abord un compte.");
+            return;
+        }
+
+        if (compteEnregistre.email !== email || compteEnregistre.motDePasse !== motDePasse) {
+            afficherErreurConnexion("L'adresse e-mail ou le mot de passe est incorrect.");
+            formulaire.elements.mdp.focus();
+            return;
+        }
+
+        window.location.href = "dashboard.html";
     });
 
     formulaire?.addEventListener("input", (event) => {
@@ -26,6 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
             groupe.classList.remove("invalid");
             champ.setAttribute("aria-invalid", "false");
         }
+        afficherErreurConnexion("");
     });
 
     oubli?.addEventListener("click", () => {

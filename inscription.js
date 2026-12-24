@@ -117,6 +117,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 etapeCourante++;
                 actualiserProgression();
             } else {
+                const email = document.getElementById("email").value.trim().toLowerCase();
+                const motDePasse = document.getElementById("mot_de_passe").value;
+                localStorage.setItem("comptePlaignant", JSON.stringify({ email, motDePasse }));
+
                 // Succès et affichage de la modale
                 const modale = document.getElementById("boite-succes");
                 const boutonFermer = document.getElementById("fermer-modale");

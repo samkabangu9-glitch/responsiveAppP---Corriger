@@ -119,6 +119,12 @@ input:focus {
     display: block;
 }
 
+.login-error.visible {
+    display: block;
+    text-align: center;
+    margin-top: -20px;
+}
+
 .sr-only {
     position: absolute;
     width: 1px;

@@ -8,18 +8,12 @@
 </head>
 <body>
     <main class="auth-container">
-        <form id="login-form" action="" class="login-form" novalidate>
+        <form id="login-form" class="login-form" novalidate>
             <h1 class="connexion">Connexion</h1>
             
             <div class="form-group-login">
-                <label class="sr-only" for="nomUser">Nom d'utilisateur</label>
-                <input type="text" name="nomUser" id="nomUser" required autocomplete="username" placeholder="Nom d'utilisateur" aria-describedby="erreur-nomUser">
-                <span class="error-message" id="erreur-nomUser" aria-live="polite">Le nom d'utilisateur est requis.</span>
-            </div>
-            
-            <div class="form-group-login">
                 <label class="sr-only" for="email">E-mail</label>
-                <input type="email" name="email" id="email" required autocomplete="email" placeholder="E-mail" aria-describedby="erreur-email">
+                <input type="email" name="email" id="email" required autocomplete="username" placeholder="E-mail" aria-describedby="erreur-email">
                 <span class="error-message" id="erreur-email" aria-live="polite">Veuillez entrer un e-mail valide.</span>
             </div>
             
@@ -31,6 +25,7 @@
             
             <button type="button" class="forgot-password" id="mot-de-passe-oublie">Mot de passe oublié ?</button>
             <button class="btnSeConnecter" type="submit">Se connecter</button>
+            <p class="error-message login-error" id="erreur-connexion" role="alert" aria-live="assertive"></p>
             <p class="switch-auth">Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
         </form>
     </main>
